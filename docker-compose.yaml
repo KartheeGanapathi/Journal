@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+    postgres:
+        image: pgvector/pgvector:pg15
+        container_name: journal-postgres
+        environment:
+            POSTGRES_DB: journal
+            POSTGRES_USER: journal_user
+            POSTGRES_PASSWORD: journal_password
+        ports:
+            - "5433:5432"
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+
+volumes:
+    postgres_data:
